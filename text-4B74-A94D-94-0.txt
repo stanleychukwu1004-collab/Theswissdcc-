@@ -1,0 +1,782 @@
+The Swiss dcc app
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TheSwissDCC - Own a Slice of the Spotlight</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'primary-dark': '#4948B8',
+                        'bg-light': '#FFFFFF',
+                        'bg-dark': '#181818',
+                        'surface-light': '#F8F9FA',
+                        'surface-dark': '#2A2A2A'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full bg-bg-light dark:bg-bg-dark text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-900 shadow-lg border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <h1 class="text-2xl font-bold text-primary">TheSwissDCC</h1>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="#" class="nav-link active" data-page="home">Discover</a>
+                        <a href="#" class="nav-link" data-page="invest">Invest</a>
+                        <a href="#" class="nav-link" data-page="portfolio">Portfolio</a>
+                        <a href="#" class="nav-link" data-page="tasks">Daily Tasks</a>
+                        <a href="#" class="nav-link" data-page="support">Support</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="hidden md:flex items-center space-x-2 bg-gray-100 dark:bg-gray-800 px-3 py-2 rounded-lg">
+                        <i class="fas fa-wallet text-primary"></i>
+                        <span class="text-sm font-medium">Balance: $<span id="userBalance">0.00</span></span>
+                    </div>
+                    <button onclick="showDepositModal()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        <i class="fas fa-plus mr-1"></i>Deposit
+                    </button>
+                    <button onclick="showWithdrawModal()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                        <i class="fas fa-minus mr-1"></i>Withdraw
+                    </button>
+                    <button class="md:hidden">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <!-- Home Page -->
+        <div id="homePage" class="page-content">
+            <!-- Hero Section -->
+            <section class="bg-gradient-to-r from-primary to-primary-dark text-white py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-5xl font-bold mb-4">Own a Slice of the Spotlight</h1>
+                    <p class="text-xl mb-8 max-w-3xl mx-auto">Legally invest in revenue-sharing opportunities with your favorite creators and athletes. Track performance and receive portfolio dividends.</p>
+                    <button onclick="showPage('invest')" class="bg-white text-primary px-8 py-3 rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors">
+                        Start Investing
+                    </button>
+                </div>
+            </section>
+
+            <!-- Featured Roster -->
+            <section class="py-16 bg-surface-light dark:bg-surface-dark">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h2 class="text-3xl font-bold text-center mb-12">Featured Creators & Athletes</h2>
+                    
+                    <!-- Filters -->
+                    <div class="mb-8 flex flex-wrap gap-4 justify-center">
+                        <select class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-base">
+                            <option>All Categories</option>
+                            <option>Musicians</option>
+                            <option>Athletes</option>
+                            <option>Actors</option>
+                            <option>Influencers</option>
+                        </select>
+                        <select class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-base">
+                            <option>All Countries</option>
+                            <option>Nigeria</option>
+                            <option>USA</option>
+                            <option>Spain</option>
+                        </select>
+                        <select class="px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-base">
+                            <option>All Price Ranges</option>
+                            <option>$10 - $100</option>
+                            <option>$100 - $1,000</option>
+                            <option>$1,000+</option>
+                        </select>
+                    </div>
+
+                    <!-- Creator Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="creatorGrid">
+                        <!-- Creator cards will be dynamically generated -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Investment Page -->
+        <div id="investPage" class="page-content hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h1 class="text-3xl font-bold mb-8">Investment Packages</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="investmentPackages">
+                    <!-- Investment packages will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Page -->
+        <div id="portfolioPage" class="page-content hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Portfolio Stats -->
+                    <div class="lg:col-span-2">
+                        <h1 class="text-3xl font-bold mb-8">Investment Portfolio</h1>
+                        
+                        <!-- Stats Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+                                <div class="flex items-center">
+                                    <div class="p-3 rounded-full bg-green-100 dark:bg-green-900">
+                                        <i class="fas fa-chart-line text-green-600 dark:text-green-400"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Total Invested</p>
+                                        <p class="text-2xl font-bold text-green-600 dark:text-green-400">$<span id="totalInvested">0.00</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+                                <div class="flex items-center">
+                                    <div class="p-3 rounded-full bg-blue-100 dark:bg-blue-900">
+                                        <i class="fas fa-coins text-blue-600 dark:text-blue-400"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">Daily Profit</p>
+                                        <p class="text-2xl font-bold text-blue-600 dark:text-blue-400">$<span id="dailyProfit">0.00</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+                                <div class="flex items-center">
+                                    <div class="p-3 rounded-full bg-purple-100 dark:bg-purple-900">
+                                        <i class="fas fa-percentage text-purple-600 dark:text-purple-400"></i>
+                                    </div>
+                                    <div class="ml-4">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">ROI</p>
+                                        <p class="text-2xl font-bold text-purple-600 dark:text-purple-400"><span id="roiPercentage">4.0</span>%</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Holdings Table -->
+                        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+                            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                                <h3 class="text-lg font-semibold">My Holdings</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-gray-50 dark:bg-gray-900">
+                                        <tr>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Creator</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Invested</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Daily Return</th>
+                                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="holdingsTableBody" class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                        <!-- Holdings will be dynamically populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Management Sidebar -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 h-fit">
+                        <h3 class="text-lg font-semibold mb-6">Account Management</h3>
+                        <div class="space-y-3">
+                            <button onclick="showPage('records')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-history mr-3 text-blue-500"></i>Investment Records
+                            </button>
+                            <button onclick="showPage('funding')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-credit-card mr-3 text-green-500"></i>Funding Details
+                            </button>
+                            <button onclick="showDepositModal()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-arrow-down mr-3 text-green-500"></i>Deposit History
+                            </button>
+                            <button onclick="showWithdrawModal()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-arrow-up mr-3 text-red-500"></i>Withdraw History
+                            </button>
+                            <button onclick="showKYCModal()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-id-card mr-3 text-yellow-500"></i>Real Name Auth
+                            </button>
+                            <button onclick="showPasswordModal()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                                <i class="fas fa-lock mr-3 text-purple-500"></i>Modify Password
+                            </button>
+                            <button onclick="logout()" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors text-red-500">
+                                <i class="fas fa-sign-out-alt mr-3"></i>Log Out
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Tasks Page -->
+        <div id="tasksPage" class="page-content hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h1 class="text-3xl font-bold mb-8">Daily Tasks</h1>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Complete these daily tasks to earn bonus rewards!</p>
+                    <div id="dailyTasksList" class="space-y-4">
+                        <!-- Daily tasks will be dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Page -->
+        <div id="supportPage" class="page-content hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h1 class="text-3xl font-bold mb-8">Support Center</h1>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Contact Support</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">For immediate assistance with deposits, withdrawals, or any platform issues:</p>
+                        <a href="https://t.me/THESWISSDCCADMIN" target="_blank" class="inline-flex items-center bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-dark transition-colors">
+                            <i class="fab fa-telegram mr-2"></i>Contact Admin on Telegram
+                        </a>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                        <h3 class="text-xl font-semibold mb-4">Getting Started</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">Learn how to create a wallet and make your first investment:</p>
+                        <a href="#" onclick="showTutorialModal()" class="inline-flex items-center bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors">
+                            <i class="fas fa-play mr-2"></i>Watch Tutorial
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Deposit Modal -->
+    <div id="depositModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold">Deposit Funds</h3>
+                    <button onclick="hideModal('depositModal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Deposit Method</label>
+                        <select id="depositMethod" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-base" onchange="toggleDepositMethod()">
+                            <option value="usdt">USDT (Recommended)</option>
+                            <option value="local">Local Currency</option>
+                        </select>
+                    </div>
+                    
+                    <div id="usdtDeposit">
+                        <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-4 mb-4">
+                            <p class="text-sm text-yellow-800 dark:text-yellow-200">
+                                <i class="fas fa-info-circle mr-2"></i>
+                                Only send USDT (TRC-20) to this address. Other cryptocurrencies will be lost.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Wallet Address (TRC-20)</label>
+                            <div class="flex">
+                                <input type="text" id="walletAddress" class="flex-1 px-4 py-3 rounded-l-lg border border-gray-300 dark:border-gray-600 bg-gray-100 dark:bg-gray-700 text-base" value="TR5cU9yJ99qH9EbnnX8Lw3n8RfW84KAFQ2" readonly>
+                                <button onclick="copyWalletAddress()" class="px-4 py-3 bg-primary text-white rounded-r-lg hover:bg-primary-dark transition-colors">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="localDeposit" class="hidden">
+                        <div class="text-center">
+                            <p class="text-gray-600 dark:text-gray-400 mb-4">Learn how to deposit using local currency</p>
+                            <button onclick="showTutorialModal()" class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600 transition-colors">
+                                <i class="fas fa-play mr-2"></i>Watch Tutorial
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                        <p class="text-sm text-gray-600 dark:text-gray-400 text-center">
+                            Need help? <a href="https://t.me/THESWISSDCCADMIN" target="_blank" class="text-primary hover:underline">Contact Support</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div id="withdrawModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold">Withdraw Funds</h3>
+                    <button onclick="hideModal('withdrawModal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Available Balance</label>
+                        <div class="text-2xl font-bold text-green-600 dark:text-green-400">$<span id="withdrawBalance">0.00</span></div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Withdrawal Amount</label>
+                        <input type="number" id="withdrawAmount" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-base" placeholder="Enter amount" min="1">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">USDT Wallet Address (TRC-20)</label>
+                        <input type="text" id="withdrawAddress" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-base" placeholder="Enter your USDT wallet address">
+                    </div>
+                    
+                    <button onclick="submitWithdraw()" class="w-full bg-blue-500 text-white py-3 rounded-lg hover:bg-blue-600 transition-colors font-medium">
+                        Request Withdrawal
+                    </button>
+                    
+                    <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                        <p class="text-sm text-gray-600 dark:text-gray-400 text-center">
+                            Processing time: 24-48 hours | <a href="https://t.me/THESWISSDCCADMIN" target="_blank" class="text-primary hover:underline">Contact Support</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Modal -->
+    <div id="tutorialModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold">Getting Started Tutorial</h3>
+                    <button onclick="hideModal('tutorialModal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-6">
+                    <div class="aspect-video bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
+                        <p class="text-gray-500 dark:text-gray-400">
+                            <i class="fas fa-play-circle text-4xl mb-2"></i><br>
+                            Tutorial Video Placeholder<br>
+                            <small>Learn how to create a Telegram wallet, buy USDT with P2P, and send funds</small>
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <i class="fas fa-wallet text-2xl text-blue-500 mb-2"></i>
+                            <h4 class="font-semibold mb-1">Step 1</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Create Telegram Wallet</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <i class="fas fa-exchange-alt text-2xl text-green-500 mb-2"></i>
+                            <h4 class="font-semibold mb-1">Step 2</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Buy USDT via P2P</p>
+                        </div>
+                        <div class="text-center p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <i class="fas fa-paper-plane text-2xl text-purple-500 mb-2"></i>
+                            <h4 class="font-semibold mb-1">Step 3</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-400">Send to Platform</p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="https://t.me/THESWISSDCCADMIN" target="_blank" class="bg-primary text-white px-6 py-3 rounded-lg hover:bg-primary-dark transition-colors inline-flex items-center">
+                            <i class="fab fa-telegram mr-2"></i>Get Help on Telegram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investment Modal -->
+    <div id="investmentModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-lg w-full">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-semibold">Invest in <span id="selectedCreator"></span></h3>
+                    <button onclick="hideModal('investmentModal')" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-300">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Investment Package</label>
+                        <select id="investmentPackage" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-base" onchange="updateInvestmentPreview()">
+                            <!-- Packages will be populated dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Investment Amount</label>
+                        <input type="number" id="investmentAmount" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-base" placeholder="Enter amount" onchange="updateInvestmentPreview()">
+                        <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Min: $<span id="minAmount">10</span> | Max: $<span id="maxAmount">100</span></p>
+                    </div>
+                    
+                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                        <h4 class="font-semibold mb-2">Investment Preview</h4>
+                        <div class="space-y-1 text-sm">
+                            <div class="flex justify-between">
+                                <span>Daily Return (4%):</span>
+                                <span class="font-medium text-green-600 dark:text-green-400">$<span id="dailyReturn">0.00</span></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Monthly Return:</span>
+                                <span class="font-medium text-green-600 dark:text-green-400">$<span id="monthlyReturn">0.00</span></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Yearly Return:</span>
+                                <span class="font-medium text-green-600 dark:text-green-400">$<span id="yearlyReturn">0.00</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="confirmInvestment()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary-dark transition-colors font-medium">
+                        Confirm Investment
+                    </button>
+                    
+                    <div class="text-center">
+                        <p class="text-sm text-gray-600 dark:text-gray-400">
+                            Need help? <a href="https://t.me/THESWISSDCCADMIN" target="_blank" class="text-primary hover:underline">Contact Support</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark mode setup
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Sample data
+        const creators = [
+            {name: 'Burna Boy', category: 'Musicians', country: 'Nigeria', price: 125.50, change: '+2.4%', volume: '45.2K', image: 'https://i.pravatar.cc/400?img=1'},
+            {name: 'Davido', category: 'Musicians', country: 'Nigeria', price: 98.75, change: '+1.8%', volume: '32.1K', image: 'https://i.pravatar.cc/400?img=2'},
+            {name: 'Drake', category: 'Musicians', country: 'USA', price: 245.30, change: '+3.2%', volume: '78.5K', image: 'https://i.pravatar.cc/400?img=3'},
+            {name: 'Sydney Talker', category: 'Influencers', country: 'Nigeria', price: 67.20, change: '+1.5%', volume: '23.4K', image: 'https://i.pravatar.cc/400?img=4'},
+            {name: 'Purplespeedy', category: 'Influencers', country: 'Nigeria', price: 45.80, change: '+0.9%', volume: '15.7K', image: 'https://i.pravatar.cc/400?img=5'},
+            {name: 'Lamine Yamal', category: 'Athletes', country: 'Spain', price: 89.40, change: '+2.1%', volume: '41.2K', image: 'https://i.pravatar.cc/400?img=6'},
+            {name: 'Denzel Washington', category: 'Actors', country: 'USA', price: 178.90, change: '+1.7%', volume: '56.3K', image: 'https://i.pravatar.cc/400?img=7'},
+            {name: 'Odunlade Adekola', category: 'Actors', country: 'Nigeria', price: 73.60, change: '+1.3%', volume: '28.9K', image: 'https://i.pravatar.cc/400?img=8'},
+            {name: 'Femi Bello', category: 'Actors', country: 'Nigeria', price: 52.30, change: '+0.8%', volume: '19.6K', image: 'https://i.pravatar.cc/400?img=9'},
+            {name: 'Timini', category: 'Actors', country: 'Nigeria', price: 61.70, change: '+1.1%', volume: '22.4K', image: 'https://i.pravatar.cc/400?img=10'},
+            {name: 'Wizkid', category: 'Musicians', country: 'Nigeria', price: 134.20, change: '+2.8%', volume: '52.1K', image: 'https://i.pravatar.cc/400?img=11'},
+            {name: 'Tiwa Savage', category: 'Musicians', country: 'Nigeria', price: 87.50, change: '+1.6%', volume: '35.7K', image: 'https://i.pravatar.cc/400?img=12'},
+            {name: 'Ayra Starr', category: 'Musicians', country: 'Nigeria', price: 76.30, change: '+2.0%', volume: '31.8K', image: 'https://i.pravatar.cc/400?img=13'},
+            {name: 'Broda Shaggi', category: 'Influencers', country: 'Nigeria', price: 58.90, change: '+1.4%', volume: '26.3K', image: 'https://i.pravatar.cc/400?img=14'}
+        ];
+
+        const investmentPackages = [
+            {name: 'InvestInStars', min: 10, max: 100, description: 'Perfect for beginners'},
+            {name: 'TalentInvest', min: 100, max: 1000, description: 'For serious investors'},
+            {name: 'profitfrompassion', min: 1000, max: 10000, description: 'Advanced investment tier'},
+            {name: 'InfluenceFunds', min: 10000, max: 100000, description: 'High-value investments'},
+            {name: 'BackYourFavorites', min: 100000, max: 1000000, description: 'Premium tier'},
+            {name: 'CelebrityCapital', min: 1000000, max: 10000000, description: 'Elite investment level'},
+            {name: 'FanInvest', min: 10000000, max: 100000000, description: 'Ultra-high-net-worth'},
+            {name: 'VentureVibes', min: 100000000, max: 1000000000, description: 'Institutional level'},
+            {name: 'CelebWealth', min: 1000000000, max: 10000000000, description: 'Sovereign wealth tier'},
+            {name: 'starstake', min: 10000000000, max: 100000000000, description: 'Maximum investment tier'}
+        ];
+
+        const dailyTasks = [
+            'Visit platform daily - Complete',
+            'Check portfolio performance - Pending',
+            'Share on social media - Pending',
+            'Refer a friend - Pending',
+            'Complete KYC verification - Pending'
+        ];
+
+        // Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.add('hidden'));
+            document.getElementById(pageId + 'Page').classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+        }
+
+        // Modal functions
+        function showDepositModal() {
+            document.getElementById('depositModal').classList.remove('hidden');
+        }
+
+        function showWithdrawModal() {
+            document.getElementById('withdrawModal').classList.remove('hidden');
+        }
+
+        function showTutorialModal() {
+            document.getElementById('tutorialModal').classList.remove('hidden');
+        }
+
+        function showInvestmentModal(creatorName) {
+            document.getElementById('selectedCreator').textContent = creatorName;
+            populateInvestmentPackages();
+            document.getElementById('investmentModal').classList.remove('hidden');
+        }
+
+        function hideModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // Deposit/Withdraw functions
+        function toggleDepositMethod() {
+            const method = document.getElementById('depositMethod').value;
+            const usdtDiv = document.getElementById('usdtDeposit');
+            const localDiv = document.getElementById('localDeposit');
+            
+            if (method === 'usdt') {
+                usdtDiv.classList.remove('hidden');
+                localDiv.classList.add('hidden');
+            } else {
+                usdtDiv.classList.add('hidden');
+                localDiv.classList.remove('hidden');
+            }
+        }
+
+        function copyWalletAddress() {
+            const walletAddress = document.getElementById('walletAddress').value;
+            navigator.clipboard.writeText(walletAddress).then(() => {
+                // Show temporary success message
+                const button = event.target.closest('button');
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i>';
+                button.classList.add('bg-green-500');
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('bg-green-500');
+                }, 2000);
+            });
+        }
+
+        function submitWithdraw() {
+            const amount = document.getElementById('withdrawAmount').value;
+            const address = document.getElementById('withdrawAddress').value;
+            
+            if (!amount || !address) {
+                showCustomAlert('Please fill in all fields');
+                return;
+            }
+            
+            showCustomAlert('Withdrawal request submitted successfully! Processing time: 24-48 hours.');
+            hideModal('withdrawModal');
+        }
+
+        // Investment functions
+        function populateInvestmentPackages() {
+            const select = document.getElementById('investmentPackage');
+            select.innerHTML = '';
+            
+            investmentPackages.forEach(package => {
+                const option = document.createElement('option');
+                option.value = JSON.stringify(package);
+                option.textContent = `${package.name} ($${package.min.toLocaleString()} - $${package.max.toLocaleString()})`;
+                select.appendChild(option);
+            });
+            
+            updateInvestmentPreview();
+        }
+
+        function updateInvestmentPreview() {
+            const packageSelect = document.getElementById('investmentPackage');
+            const amountInput = document.getElementById('investmentAmount');
+            
+            if (packageSelect.value) {
+                const package = JSON.parse(packageSelect.value);
+                document.getElementById('minAmount').textContent = package.min.toLocaleString();
+                document.getElementById('maxAmount').textContent = package.max.toLocaleString();
+                
+                const amount = parseFloat(amountInput.value) || 0;
+                const dailyReturn = amount * 0.04; // 4% daily
+                const monthlyReturn = dailyReturn * 30;
+                const yearlyReturn = dailyReturn * 365;
+                
+                document.getElementById('dailyReturn').textContent = dailyReturn.toFixed(2);
+                document.getElementById('monthlyReturn').textContent = monthlyReturn.toFixed(2);
+                document.getElementById('yearlyReturn').textContent = yearlyReturn.toFixed(2);
+            }
+        }
+
+        function confirmInvestment() {
+            const amount = parseFloat(document.getElementById('investmentAmount').value);
+            const packageSelect = document.getElementById('investmentPackage');
+            
+            if (!amount || !packageSelect.value) {
+                showCustomAlert('Please select a package and enter an amount');
+                return;
+            }
+            
+            const package = JSON.parse(packageSelect.value);
+            if (amount < package.min || amount > package.max) {
+                showCustomAlert(`Amount must be between $${package.min} and $${package.max}`);
+                return;
+            }
+            
+            showCustomAlert('Investment confirmed! Your daily returns will start within 24 hours.');
+            hideModal('investmentModal');
+            updatePortfolio(amount);
+        }
+
+        // Portfolio functions
+        function updatePortfolio(newInvestment = 0) {
+            const currentInvested = parseFloat(document.getElementById('totalInvested').textContent) + newInvestment;
+            const dailyProfit = currentInvested * 0.04;
+            
+            document.getElementById('totalInvested').textContent = currentInvested.toFixed(2);
+            document.getElementById('dailyProfit').textContent = dailyProfit.toFixed(2);
+            document.getElementById('userBalance').textContent = (dailyProfit * 7).toFixed(2); // Simulate weekly earnings as balance
+        }
+
+        // Custom alert function (instead of built-in alert)
+        function showCustomAlert(message) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-sm w-full mx-4">
+                    <p class="text-gray-700 dark:text-gray-300 mb-4">${message}</p>
+                    <div class="flex justify-end">
+                        <button onclick="this.closest('.fixed').remove()" class="px-4 py-2 bg-primary text-white hover:bg-primary-dark rounded">OK</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Initialize the app
+        function initializeApp() {
+            // Populate creator grid
+            const creatorGrid = document.getElementById('creatorGrid');
+            creators.forEach(creator => {
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-gray-800 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow cursor-pointer';
+                card.onclick = () => showInvestmentModal(creator.name);
+                
+                card.innerHTML = `
+                    <div class="aspect-square bg-gradient-to-br from-primary/20 to-primary-dark/20 flex items-center justify-center">
+                        <img src="${creator.image}" alt="${creator.name}" class="w-20 h-20 rounded-full object-cover border-4 border-white dark:border-gray-800">
+                    </div>
+                    <div class="p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-semibold text-lg truncate">${creator.name}</h3>
+                            <span class="px-2 py-1 text-xs rounded-full bg-primary/10 text-primary">${creator.category}</span>
+                        </div>
+                        <div class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                            <div class="flex justify-between">
+                                <span>Price:</span>
+                                <span class="font-medium">$${creator.price}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>24h Change:</span>
+                                <span class="font-medium text-green-600 dark:text-green-400">${creator.change}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Volume:</span>
+                                <span class="font-medium">$${creator.volume}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                creatorGrid.appendChild(card);
+            });
+
+            // Populate investment packages page
+            const investmentPackagesGrid = document.getElementById('investmentPackages');
+            investmentPackages.forEach(package => {
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow';
+                
+                card.innerHTML = `
+                    <h3 class="text-xl font-semibold mb-2">${package.name}</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-4">${package.description}</p>
+                    <div class="space-y-2 mb-6">
+                        <div class="flex justify-between">
+                            <span>Min Investment:</span>
+                            <span class="font-medium">$${package.min.toLocaleString()}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Max Investment:</span>
+                            <span class="font-medium">$${package.max.toLocaleString()}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Daily ROI:</span>
+                            <span class="font-medium text-green-600 dark:text-green-400">4.0%</span>
+                        </div>
+                    </div>
+                    <button onclick="showPage('home')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                        View Creators
+                    </button>
+                `;
+                investmentPackagesGrid.appendChild(card);
+            });
+
+            // Populate daily tasks
+            const tasksList = document.getElementById('dailyTasksList');
+            dailyTasks.forEach(task => {
+                const taskItem = document.createElement('div');
+                taskItem.className = 'flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg';
+                
+                const isComplete = task.includes('Complete');
+                taskItem.innerHTML = `
+                    <span class="${isComplete ? 'line-through text-gray-500' : ''}">${task.replace(' - Complete', '').replace(' - Pending', '')}</span>
+                    <span class="px-3 py-1 text-xs rounded-full ${isComplete ? 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200' : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'}">
+                        ${isComplete ? 'Complete' : 'Pending'}
+                    </span>
+                `;
+                tasksList.appendChild(taskItem);
+            });
+
+            // Setup navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPage(link.dataset.page);
+                });
+            });
+        }
+
+        // Add CSS for navigation
+        const style = document.createElement('style');
+        style.textContent = `
+            .nav-link {
+                @apply border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:border-gray-300 dark:hover:border-gray-600 px-1 pt-1 pb-4 text-sm font-medium transition-colors;
+            }
+            .nav-link.active {
+                @apply border-primary text-primary;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize the app when the page loads
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
